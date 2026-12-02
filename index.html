@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickLinq// — free QR codes by QR.co</title>
+  <meta name="description" content="Free QR codes with your logo, your colours and your shapes. No ads, no account, and they never expire.">
+  <meta property="og:title" content="QuickLinq// — free QR codes by QR.co">
+  <meta property="og:description" content="Free QR codes with your logo, your colours and your shapes. No ads, no account, and they never expire.">
+  <meta name="theme-color" content="#f6f1ea">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/qrcode.js"></script>
+  <script src="vendor/jsQR.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="https://qrco.co.za" aria-label="QR.co home">
+      <img src="assets/qrco-mark-512.png" alt="" width="40" height="40">
+      <span class="wordmark">QuickLinq<span class="slash">//</span></span>
+    </a>
+    <button class="btn ghost" id="templatesBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      Templates
+    </button>
+  </header>
+
+  <section class="hero wrap">
+    <h1>QR codes,<br><span>done properly.</span></h1>
+    <p>Your logo, your colours, your shapes. No ads, no account, and they never expire.</p>
+  </section>
+
+  <nav class="types wrap" id="types" role="tablist" aria-label="What should the code open?"></nav>
+
+  <main class="layout wrap">
+    <section class="editor card">
+      <div class="acc" data-acc="content">
+        <button class="acc-head" type="button" aria-expanded="true">
+          <span class="acc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+          <span class="acc-title">Enter content</span><span class="acc-sign" aria-hidden="true"></span>
+        </button>
+        <div class="acc-body"><div class="fields" id="contentForm"></div></div>
+      </div>
+
+      <div class="acc" data-acc="colors">
+        <button class="acc-head" type="button" aria-expanded="false">
+          <span class="acc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></span>
+          <span class="acc-title">Set colours</span><span class="acc-sign" aria-hidden="true"></span>
+        </button>
+        <div class="acc-body">
+          <p class="label">Code colour</p>
+          <div class="seg" role="radiogroup" aria-label="Code colour">
+            <label><input type="radio" name="mode" value="single" data-bind="colors.mode"><span>Single colour</span></label>
+            <label><input type="radio" name="mode" value="gradient" data-bind="colors.mode"><span>Gradient</span></label>
+          </div>
+          <div class="row">
+            <div class="color"><input type="color" data-bind="colors.fg" aria-label="Code colour"><input type="text" data-bind="colors.fg" class="hex" maxlength="7" spellcheck="false" aria-label="Code colour hex"></div>
+            <div class="color" data-show="colors.mode:gradient"><input type="color" data-bind="colors.fg2" aria-label="Second gradient colour"><input type="text" data-bind="colors.fg2" class="hex" maxlength="7" spellcheck="false" aria-label="Second gradient colour hex"></div>
+            <button class="icon-btn" type="button" id="swapBtn" data-show="colors.mode:gradient" aria-label="Swap gradient colours" title="Swap colours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
+          </div>
+          <div class="row" data-show="colors.mode:gradient">
+            <div class="seg small" role="radiogroup" aria-label="Gradient type">
+              <label><input type="radio" name="gtype" value="linear" data-bind="colors.gradientType"><span>Linear</span></label>
+              <label><input type="radio" name="gtype" value="radial" data-bind="colors.gradientType"><span>Radial</span></label>
+            </div>
+            <label class="slider" data-show="colors.gradientType:linear"><span>Angle</span><input type="range" min="0" max="360" step="5" data-bind="colors.angle"><output data-out="colors.angle" data-suffix="°"></output></label>
+          </div>
+
+          <label class="switch"><input type="checkbox" data-bind="colors.customEyes"><span class="knob"></span>Different colours for the corner eyes</label>
+          <div class="row" data-show="colors.customEyes">
+            <div class="labelled"><span>Eye frame</span><div class="color"><input type="color" data-bind="colors.frame" aria-label="Eye frame colour"><input type="text" data-bind="colors.frame" class="hex" maxlength="7" spellcheck="false" aria-label="Eye frame colour hex"></div></div>
+            <div class="labelled"><span>Eye centre</span><div class="color"><input type="color" data-bind="colors.ball" aria-label="Eye centre colour"><input type="text" data-bind="colors.ball" class="hex" maxlength="7" spellcheck="false" aria-label="Eye centre colour hex"></div></div>
+          </div>
+
+          <p class="label">Background</p>
+          <div class="row">
+            <div class="color" data-show="!colors.transparent"><input type="color" data-bind="colors.bg" aria-label="Background colour"><input type="text" data-bind="colors.bg" class="hex" maxlength="7" spellcheck="false" aria-label="Background colour hex"></div>
+            <label class="switch"><input type="checkbox" data-bind="colors.transparent"><span class="knob"></span>Transparent</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc" data-acc="logo">
+        <button class="acc-head" type="button" aria-expanded="false">
+          <span class="acc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span>
+          <span class="acc-title">Add logo</span><span class="acc-sign" aria-hidden="true"></span>
+        </button>
+        <div class="acc-body">
+          <div class="logo-row">
+            <div class="logo-thumb" id="logoThumb"><span>No logo</span></div>
+            <div class="logo-actions">
+              <label class="btn primary">
+                <input type="file" id="logoFile" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp" hidden>
+                Upload image
+              </label>
+              <button class="btn ghost" type="button" id="logoRemove" data-show="logo.src">Remove logo</button>
+              <p class="hint">PNG, JPG, SVG, GIF or WebP, up to 5 MB.</p>
+            </div>
+          </div>
+          <p class="error" id="logoError" hidden></p>
+
+          <div data-show="logo.src">
+            <label class="switch"><input type="checkbox" data-bind="logo.clear"><span class="knob"></span>Clear space behind logo</label>
+            <p class="hint indent">Removes the QR dots underneath, so the logo sits on clean space.</p>
+            <label class="switch"><input type="checkbox" data-bind="logo.removeBg"><span class="knob"></span>Remove logo’s own background</label>
+            <p class="hint indent">Erases a solid white or coloured box around your logo.</p>
+            <label class="slider"><span>Logo size</span><input type="range" min="10" max="30" step="1" data-bind="logo.size"><output data-out="logo.size" data-suffix="%"></output></label>
+          </div>
+
+          <p class="label">Or pick an icon</p>
+          <div class="icons" id="icons"></div>
+        </div>
+      </div>
+
+      <div class="acc" data-acc="design">
+        <button class="acc-head" type="button" aria-expanded="false">
+          <span class="acc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></span>
+          <span class="acc-title">Customise design</span><span class="acc-sign" aria-hidden="true"></span>
+        </button>
+        <div class="acc-body">
+          <p class="label">Body shape</p>
+          <div class="tiles" data-tiles="body"></div>
+          <p class="label">Eye frame shape</p>
+          <div class="tiles" data-tiles="frame"></div>
+          <p class="label">Eye centre shape</p>
+          <div class="tiles" data-tiles="ball"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="preview card" aria-label="Preview and download">
+      <div class="stage" id="stage">
+        <canvas id="qr" aria-label="QR code preview" role="img"></canvas>
+        <p class="placeholder" id="placeholder" hidden>Your QR code appears here.</p>
+      </div>
+      <p class="scan" id="scan" data-state="checking" aria-live="polite"></p>
+      <label class="slider size"><span>Download size</span><input type="range" min="200" max="4000" step="100" data-bind="size"><output data-out="size" data-suffix=" px"></output></label>
+      <div class="downloads">
+        <button class="btn primary big" type="button" data-dl="png">Download PNG</button>
+        <button class="btn ghost" type="button" data-dl="svg">SVG</button>
+        <button class="btn ghost" type="button" data-dl="pdf">PDF</button>
+        <button class="btn ghost" type="button" data-dl="copy">Copy</button>
+      </div>
+      <p class="fine">Made in your browser. Nothing you type or upload leaves your device.</p>
+    </aside>
+  </main>
+
+  <footer class="foot wrap">
+    <p>QuickLinq// is made by <a href="https://qrco.co.za">QR.co</a>. Codes are static, so they work forever with unlimited scans.</p>
+    <button class="pif-pill" type="button" id="pifBtn"><span class="dot"></span>Free by design · Pay it forward ↗</button>
+  </footer>
+
+  <dialog id="templates" class="sheet" aria-labelledby="templatesTitle">
+    <div class="sheet-head">
+      <h2 id="templatesTitle">Templates</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <p class="hint">Changes colours and shapes. Your content and logo stay as they are.</p>
+    <div class="template-grid" id="templateGrid"></div>
+  </dialog>
+
+  <dialog id="pif" class="sheet pif" aria-labelledby="pifTitle">
+    <button class="icon-btn close" type="button" data-close aria-label="Close">✕</button>
+    <h2 id="pifTitle">You owe us nothing.</h2>
+    <p class="seriously">Seriously.</p>
+    <p class="pif-line" data-pif-line></p>
+    <ul class="chips"><li>No ads</li><li>No account</li><li>No expiry</li><li>No catch</li></ul>
+    <div class="pif-actions">
+      <button class="link" type="button" data-close>Nah, I’m good</button>
+      <a class="btn primary" data-pif-pay target="_blank" rel="noopener">Pay it forward →</a>
+    </div>
+    <p class="hint">Pay what you like.</p>
+  </dialog>
+</body>
+</html>
